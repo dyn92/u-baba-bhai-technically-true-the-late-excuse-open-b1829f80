@@ -12,6 +12,8 @@ ENTRY = (
 
 
 def main():
+    # Gate guard: one line, 1..180 characters, never only whitespace.
+    assert "\n" not in ENTRY and 1 <= len(ENTRY) <= 180 and ENTRY.strip()
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
